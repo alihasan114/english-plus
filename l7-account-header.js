@@ -70,6 +70,52 @@
       } catch (_) { /* Ignore malformed custom URL. */ }
       nav.append(journal);
     }
+    
+    // Accounts button — approved teachers only
+    const isApprovedTeacher = Boolean(
+      state.user &&
+      state.profile?.role === 'teacher' &&
+      state.profile?.status === 'approved'
+    );
+
+    if (isApprovedTeacher) {
+      const accountsHref = config.accountPage || '/5a-accounts';
+      const accounts = a(
+        'Accounts',
+        accountsHref,
+        'l7h-nav-link l7h-accounts-link'
+      );
+
+      accounts.setAttribute('aria-label', 'Open Teacher Accounts');
+      accounts.style.background = '#e8efff';
+      accounts.style.borderColor = '#b7c9f4';
+      accounts.style.color = '#2451a5';
+      accounts.style.fontWeight = '750';
+      accounts.style.fontSize = '12px';
+      accounts.style.padding = '4px 8px';
+      accounts.style.minWidth = 'auto';
+      accounts.style.minHeight = '27px';
+      accounts.style.lineHeight = '1.1';
+      accounts.style.whiteSpace = 'nowrap';
+
+      try {
+        if (
+          new URL(accountsHref, location.origin)
+            .pathname.replace(/\/+$/, '') === current
+        ) {
+          accounts.classList.add('l7h-active');
+          accounts.setAttribute('aria-current', 'page');
+          accounts.style.background = '#2451a5';
+          accounts.style.borderColor = '#2451a5';
+          accounts.style.color = '#ffffff';
+        }
+      } catch (_) {
+        // Ignore malformed custom URL
+      }
+
+      nav.append(accounts);
+    }
+
     for (const item of navItems) {
       if (!item || !item.label || !item.href) continue;
       const link=a(item.label, item.href, 'l7h-nav-link');
