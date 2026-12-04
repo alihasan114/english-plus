@@ -436,7 +436,7 @@ const CONTENT={
                 "Leeds"
               ],
               "answers": [
-                null
+                "A"
               ]
             },
             {
@@ -446,7 +446,7 @@ const CONTENT={
                 "uncle"
               ],
               "answers": [
-                null
+                "A"
               ]
             },
             {
@@ -456,7 +456,7 @@ const CONTENT={
                 "brilliant"
               ],
               "answers": [
-                null
+                "B"
               ]
             },
             {
@@ -466,7 +466,7 @@ const CONTENT={
                 "Egyptian"
               ],
               "answers": [
-                null
+                "B"
               ]
             },
             {
@@ -476,7 +476,7 @@ const CONTENT={
                 "listened to"
               ],
               "answers": [
-                null
+                "B"
               ]
             },
             {
@@ -486,11 +486,11 @@ const CONTENT={
                 "scientists"
               ],
               "answers": [
-                null
+                "A"
               ]
             }
           ],
-          "hint": "Listen to Track 05. These answers require teacher listening verification; automatic marking is not yet enabled."
+          "hint": "Listen to Track 05, choose your answers, then press Check answers."
         },
         {
           "type": "choice",
@@ -507,7 +507,7 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "C"
               ]
             },
             {
@@ -521,7 +521,7 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "E"
               ]
             },
             {
@@ -535,7 +535,7 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "B"
               ]
             },
             {
@@ -549,7 +549,7 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "F"
               ]
             },
             {
@@ -563,7 +563,7 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "D"
               ]
             },
             {
@@ -577,11 +577,11 @@ const CONTENT={
                 "2,000"
               ],
               "answers": [
-                null
+                "A"
               ]
             }
           ],
-          "hint": "Listen to Track 05 and compare with your teacher; automatic marking awaits confirmed audio answers."
+          "hint": "Listen to Track 05, choose your answers, then press Check answers."
         },
         {
           "type": "write",
@@ -1225,37 +1225,37 @@ const CONTENT={
             {
               "prompt": "He explored…",
               "answers": [
-                null
+                "b"
               ]
             },
             {
               "prompt": "He visited…",
               "answers": [
-                null
+                "c"
               ]
             },
             {
               "prompt": "He met…",
               "answers": [
-                null
+                "f"
               ]
             },
             {
               "prompt": "He stayed in…",
               "answers": [
-                null
+                "e"
               ]
             },
             {
               "prompt": "He took photos of…",
               "answers": [
-                null
+                "a"
               ]
             },
             {
               "prompt": "He helped…",
               "answers": [
-                null
+                "d"
               ]
             }
           ],
@@ -1267,7 +1267,7 @@ const CONTENT={
             "e": "the mountains",
             "f": "two other travellers"
           },
-          "hint": "Listen to Track 06. The matching key needs teacher verification; automatic marking is not yet enabled."
+          "hint": "Listen to Track 06 and match each phrase to a–f. Then check your answers."
         },
         {
           "type": "fill",
@@ -1445,34 +1445,34 @@ const CONTENT={
         },
         {
           "type": "fill",
-          "title": "7 · A special day — visible part of page 31",
+          "title": "7 · Writing — A special day (Page 31)",
           "items": [
             {
-              "prompt": "I will never ___ my sister’s birthday barbecue.",
+              "prompt": "I will never ___ my older sister’s eighteenth birthday barbecue at our house.",
               "answers": [
                 "forget"
               ]
             },
             {
-              "prompt": "___ my mum prepared food.",
+              "prompt": "___ my mum prepared a lot of nice food.",
               "answers": [
                 "First"
               ]
             },
             {
-              "prompt": "___ six o’clock the guests arrived.",
+              "prompt": "___ 6 o’clock all the guests arrived for the party.",
               "answers": [
                 "At"
               ]
             },
             {
-              "prompt": "___ my dad lit the barbecue.",
+              "prompt": "___ my dad lit the barbecue in the garden.",
               "answers": [
                 "Then"
               ]
             },
             {
-              "prompt": "After ___ he started to cook.",
+              "prompt": "After ___ he started to cook the food.",
               "answers": [
                 "that"
               ]
@@ -1482,9 +1482,33 @@ const CONTENT={
               "answers": [
                 "was"
               ]
+            },
+            {
+              "prompt": "We ___ cold.",
+              "answers": [
+                "weren’t"
+              ]
+            },
+            {
+              "prompt": "___, at about 10 o’clock, everyone went home.",
+              "answers": [
+                "Finally"
+              ]
+            },
+            {
+              "prompt": "There ___ thirty people at the barbecue.",
+              "answers": [
+                "were"
+              ]
+            },
+            {
+              "prompt": "We all had a great ___.",
+              "answers": [
+                "time"
+              ]
             }
           ],
-          "hint": "The supplied image does not show the rest of the original text clearly. This section covers only the six confirmed blanks."
+          "hint": "Word bank: At · Finally · First · forget · fun · remember · that · Then · time · was · were · weren’t. There are two extra words."
         }
       ],
       "audio": "06"
@@ -2043,8 +2067,7 @@ const CONTENT={
     "3.4": {
       "title": "Vocabulary & Listening · Common verbs",
       "page": "26",
-      "ready": false,
-      "reason": "Track 05 answer key for questions 19–30 must be checked before scoring can be enabled.",
+      "ready": true,
       "blocks": [
         {
           "title": "Our visit to Paris",
@@ -3530,8 +3553,7 @@ const CONTENT={
     "3.6": {
       "title": "Writing · A special event",
       "page": "29",
-      "ready": false,
-      "reason": "Two source questions (2 and 5) accept both written alternatives. Confirm the preferred scoring rule before using this as an automatically graded test.",
+      "ready": true,
       "blocks": [
         {
           "title": "Sequencing words · A/B",
@@ -3553,15 +3575,15 @@ const CONTENT={
             },
             {
               "n": 2,
-              "text": "___ we made some nice cold drinks.",
+              "text": "After ___ we made some nice cold drinks.",
               "options": [
                 [
                   "A",
-                  "After that"
+                  "that"
                 ],
                 [
                   "B",
-                  "Then"
+                  "then"
                 ]
               ]
             },
@@ -3595,7 +3617,7 @@ const CONTENT={
             },
             {
               "n": 5,
-              "text": "I talked to Kate and ___ I chatted to Mary.",
+              "text": "I talked to Kate and ___ that I chatted to Mary.",
               "options": [
                 [
                   "A",
@@ -3603,7 +3625,7 @@ const CONTENT={
                 ],
                 [
                   "B",
-                  "after that"
+                  "after"
                 ]
               ]
             },
