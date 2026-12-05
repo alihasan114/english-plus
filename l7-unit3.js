@@ -3967,12 +3967,29 @@ function render33Pairs(questions,answers){
   return `<div class="u-question"><strong style="font-size:1.08rem">${i+1}. ${blank(first.n,'green')} ${blank(second.n,'blue')} ${sentence}</strong>${choiceGroup(first,'green','Blank '+first.n+' · A / B / C')}${choiceGroup(second,'blue','Blank '+second.n+' · D / E')}</div>`;
  }).join('');
 }
+// WB Test 3.4: shared word banks for matching tasks. Each answer remains keyed q1..q30.
+// A/B listening questions (19–24) retain their unique options.
+function render34Shared(questions,answers){
+ const groups=[];
+ for(const q of questions){
+  const signature=JSON.stringify(q.options);
+  let group=groups[groups.length-1];
+  if(!group||group.signature!==signature){group={signature,options:q.options,questions:[]};groups.push(group);}
+  group.questions.push(q);
+ }
+ return groups.map(g=>{
+  const a=g.questions[0].n,z=g.questions[g.questions.length-1].n;
+  const bank=`<div class="u-info" style="padding:16px;margin:12px 0"><strong>Answer options · ${a}–${z}</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px">${g.options.map(([letter,word])=>`<div style="padding:9px 12px;border:1px solid #cbd9ed;border-radius:9px;background:#fff"><strong style="color:#285ab5">${esc(letter)}.</strong> ${esc(word)}</div>`).join('')}</div></div>`;
+  const items=g.questions.map(q=>`<div class="u-question" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between"><strong style="flex:1 1 270px">${q.n}. ${esc(q.text)}</strong><label style="display:flex;align-items:center;gap:8px;font-weight:650">Answer <select name="q${q.n}" aria-label="Answer for question ${q.n}" style="min-width:94px;padding:10px;border:1px solid #aebdd1;border-radius:9px;background:#fff"><option value="">—</option>${q.options.map(([letter])=>`<option value="${esc(letter)}" ${answers[q.n]===letter?'selected':''}>${esc(letter)}</option>`).join('')}</select></label></div>`).join('');
+  return `<div style="margin-bottom:20px">${bank}${items}</div>`;
+ }).join('');
+}
 function drawTestBlock(){const run=state.run,t=tests[run.code],b=t.blocks[run.block],total=b.sec,deadline=Date.now()+total*1000;let warned=false;
- wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${run.code==='3.3'&&run.block===0?render33Pairs(b.questions,run.answers):b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
+ wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${run.code==='3.3'&&run.block===0?render33Pairs(b.questions,run.answers):run.code==='3.4'&&run.block!==2?render34Shared(b.questions,run.answers):b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
  root.querySelector('#u3next').onclick=()=>nextBlock();
  const tick=()=>{if(state.run!==run)return;let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=root.querySelector('#u3clock');if(!el)return;el.textContent=clock(left);el.classList.toggle('warn',left<=10);root.querySelector('#u3bar').style.width=(left/total*100)+'%';if(left<=10&&!warned){warned=true;tone();}if(left===0){clearInterval(run.timer);nextBlock();}};
  clearInterval(run.timer);run.timer=setInterval(tick,200);tick();}
-function capture(){const r=state.run;if(!r)return;for(const x of root.querySelectorAll('input[name^=q]:checked')){r.answers[x.name.substring(1)]=x.value;}}
+function capture(){const r=state.run;if(!r)return;for(const x of root.querySelectorAll('input[name^=q]:checked,select[name^=q]')){if(x.value)r.answers[x.name.substring(1)]=x.value;}}
 async function nextBlock(){const r=state.run;if(!r||r.ending)return;r.ending=true;clearInterval(r.timer);capture();if(r.block<tests[r.code].blocks.length-1){r.block++;r.ending=false;drawTestBlock();return;}await finishTest();}
 async function finishTest(){const r=state.run;wrap(title('Submitting WB Test '+r.code,'Saving your result with the teacher Journal')+`<section class="u-panel"><h2>Submitting…</h2><p id="u3submitText">Please keep this tab open while your result is saved.</p><button id="u3retry" hidden>Retry submitting</button></section>`);
  const submit=async()=>{try{const {data,error}=await wait(state.client.rpc('l7_finish_wb_test',{p_attempt_id:r.attempt,p_answers:r.answers}),16000);if(error)throw error;state.run=null;root.querySelector('.u-panel').innerHTML=`<h2>Test completed!</h2><p><strong>Score: ${esc(data.score)}/${esc(data.total)} · ${esc(data.percent)}% · Grade ${esc(data.grade)}</strong></p><div class="u-info">Your result was saved in the teacher's Journal.</div><a class="u-button" href="/6-unit-3">Back to Unit 3</a>`;}
