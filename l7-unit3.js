@@ -3916,10 +3916,10 @@ const tests=CONTENT.tests,workbooks=CONTENT.workbooks;
  if(blocks.length===4 && partAB.questions[0].n===19 && partNumbers.questions[0].n===25){
   blocks.splice(2,2,{
    title:'Listening 05 · Questions 19–30',
-   sec:240,
+   sec:300,
    questions:[...partAB.questions,...partNumbers.questions],
    audio:'05',
-   note:'Listen to Track 05 and answer both parts before the four-minute timer ends.'
+   note:'Listen to Track 05 and answer both parts before the five-minute timer ends.'
   });
  }
 }
