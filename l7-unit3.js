@@ -2738,7 +2738,7 @@ const CONTENT={
         },
         {
           "title": "Listening 05 · Numbers",
-          "sec": 100,
+          "sec": 180,
           "questions": [
             {
               "n": 25,
