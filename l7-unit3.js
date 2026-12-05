@@ -604,7 +604,7 @@ const CONTENT={
           "example": "I visited a history museum with my family. We explored the Egyptian collection. I saw some interesting objects and took photos."
         }
       ],
-      "audio": "05"
+      "audio": "06"
     },
     "3.5": {
       "title": "Language Focus · Past simple",
@@ -3908,18 +3908,18 @@ const CONTENT={
   }
 };
 const tests=CONTENT.tests,workbooks=CONTENT.workbooks;
-// WB Test 3.4: consolidate both Track 05 listening parts into a single
+// WB Test 3.4: consolidate both Track 06 listening parts into a single
 // four-minute block. Q19–24 keep individual A/B choices; Q25–30 share A–F.
 {
  const blocks=tests['3.4'].blocks;
  const partAB=blocks[2],partNumbers=blocks[3];
  if(blocks.length===4 && partAB.questions[0].n===19 && partNumbers.questions[0].n===25){
   blocks.splice(2,2,{
-   title:'Listening 05 · Questions 19–30',
-   sec:300,
+   title:'Listening 06 · Questions 19–30',
+   sec:240,
    questions:[...partAB.questions,...partNumbers.questions],
-   audio:'05',
-   note:'Listen to Track 05 and answer both parts before the five-minute timer ends.'
+   audio:'06',
+   note:'Listen to Track 06 and answer both parts before the four-minute timer ends.'
   });
  }
 }
