@@ -3908,6 +3908,21 @@ const CONTENT={
   }
 };
 const tests=CONTENT.tests,workbooks=CONTENT.workbooks;
+// WB Test 3.4: consolidate both Track 05 listening parts into a single
+// four-minute block. Q19–24 keep individual A/B choices; Q25–30 share A–F.
+{
+ const blocks=tests['3.4'].blocks;
+ const partAB=blocks[2],partNumbers=blocks[3];
+ if(blocks.length===4 && partAB.questions[0].n===19 && partNumbers.questions[0].n===25){
+  blocks.splice(2,2,{
+   title:'Listening 05 · Questions 19–30',
+   sec:240,
+   questions:[...partAB.questions,...partNumbers.questions],
+   audio:'05',
+   note:'Listen to Track 05 and answer both parts before the four-minute timer ends.'
+  });
+ }
+}
 const source=document.currentScript?.src||'https://alihasan114.github.io/english-plus/l7-unit3.js';
 const audioFile=n=>new URL('l7-unit3-track'+n+'.mp3',source).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3984,8 +3999,16 @@ function render34Shared(questions,answers){
   return `<div style="margin-bottom:20px">${bank}${items}</div>`;
  }).join('');
 }
+// One combined listening view: A/B questions have their own distinct options,
+// whereas questions 25–30 use one shared word bank.
+function render34Listening(questions,answers){
+ const ab=questions.filter(q=>q.n>=19&&q.n<=24);
+ const nums=questions.filter(q=>q.n>=25&&q.n<=30);
+ const abHtml=ab.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('');
+ return `<h3 style="margin:20px 0 8px">Part A · Questions 19–24 · Choose A or B</h3>${abHtml}<h3 style="margin:24px 0 8px">Part B · Questions 25–30 · Match A–F</h3>${render34Shared(nums,answers)}`;
+}
 function drawTestBlock(){const run=state.run,t=tests[run.code],b=t.blocks[run.block],total=b.sec,deadline=Date.now()+total*1000;let warned=false;
- wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${run.code==='3.3'&&run.block===0?render33Pairs(b.questions,run.answers):run.code==='3.4'&&run.block!==2?render34Shared(b.questions,run.answers):b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
+ wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${run.code==='3.3'&&run.block===0?render33Pairs(b.questions,run.answers):run.code==='3.4'&&run.block===2?render34Listening(b.questions,run.answers):run.code==='3.4'?render34Shared(b.questions,run.answers):b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
  root.querySelector('#u3next').onclick=()=>nextBlock();
  const tick=()=>{if(state.run!==run)return;let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=root.querySelector('#u3clock');if(!el)return;el.textContent=clock(left);el.classList.toggle('warn',left<=10);root.querySelector('#u3bar').style.width=(left/total*100)+'%';if(left<=10&&!warned){warned=true;tone();}if(left===0){clearInterval(run.timer);nextBlock();}};
  clearInterval(run.timer);run.timer=setInterval(tick,200);tick();}
