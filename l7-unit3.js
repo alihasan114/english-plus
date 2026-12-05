@@ -3946,8 +3946,29 @@ async function initAuth(){if(state.client)return state.client;const conf=window.
 async function startTest(code){const btn=root.querySelector('#u3start'),msg=root.querySelector('#u3introMsg');btn.disabled=true;msg.textContent='Checking teacher permission…';msg.className='u-feedback';try{const client=await initAuth();const {data:auth,error:authErr}=await wait(client.auth.getUser());if(authErr||!auth?.user)throw new Error('Please sign in with your approved Grade 6 student account.');const {data,error}=await wait(client.rpc('l7_start_wb_test',{p_test_code:'wb-'+code.replace('.','-')}));if(error)throw error;if(!data?.attempt_id)throw new Error('No attempt ID returned by the server.');state.run={code,attempt:data.attempt_id,block:0,answers:{},timer:null,ending:false};drawTestBlock();}catch(e){msg.textContent=e.message||String(e);msg.className='u-feedback no';}finally{btn.disabled=false;}}
 function clock(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function tone(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=790;g.gain.value=.04;o.start();o.stop(a.currentTime+.15);}catch(_){}}
+// WB Test 3.3, Block 1: four shared sentences, each with two separately scored choices.
+// Keep input names q1..q8 unchanged so the server answer key and Journal remain compatible.
+function render33Pairs(questions,answers){
+ const sentences=[
+  'the artists Michelangelo and Raphael from? <em>Italy</em>',
+  'the name of Shakespeare\'s play about a young man and a young woman? <em>Romeo and Juliet</em>',
+  'the first president of the United States? <em>George Washington</em>',
+  'the first Olympic Games competition? <em>in Olympia</em>'
+ ];
+ const palette={green:{bg:'#e9f9e9',border:'#41a45b',ink:'#19743a'},blue:{bg:'#e8f5ff',border:'#318dc5',ink:'#146599'}};
+ const blank=(n,tone)=>`<span style="color:${palette[tone].ink};border-bottom:3px solid ${palette[tone].border};font-weight:800;white-space:nowrap">___<sup style="font-size:.65em">${n}</sup></span>`;
+ return sentences.map((sentence,i)=>{
+  const first=questions[i*2],second=questions[i*2+1];
+  const choiceGroup=(q,tone,caption)=>{
+   const c=palette[tone];
+   const choices=q.options.map(([letter,word])=>`<label class="u-choice" style="background:${c.bg};border:1.5px solid ${c.border};color:${c.ink}"><input type="radio" name="q${q.n}" value="${esc(letter)}" ${answers[q.n]===letter?'checked':''} style="accent-color:${c.border}"><b>${esc(letter)}.</b> ${esc(word)}</label>`).join('');
+   return `<div style="margin-top:12px;padding:12px;border-radius:12px;background:${c.bg};border-left:4px solid ${c.border}"><div style="font-weight:750;color:${c.ink};margin-bottom:8px">${caption}</div><div class="u-options">${choices}</div></div>`;
+  };
+  return `<div class="u-question"><strong style="font-size:1.08rem">${i+1}. ${blank(first.n,'green')} ${blank(second.n,'blue')} ${sentence}</strong>${choiceGroup(first,'green','Blank '+first.n+' · A / B / C')}${choiceGroup(second,'blue','Blank '+second.n+' · D / E')}</div>`;
+ }).join('');
+}
 function drawTestBlock(){const run=state.run,t=tests[run.code],b=t.blocks[run.block],total=b.sec,deadline=Date.now()+total*1000;let warned=false;
- wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
+ wrap(title('WB Test '+run.code,b.title)+`<section class="u-panel"><div class="u-row"><div><div class="u-label">BLOCK ${run.block+1} / ${t.blocks.length}</div><h2>${esc(b.title)}</h2><small>${b.questions[0].n}–${b.questions.at(-1).n}</small></div><div id="u3clock" class="u-clock">${clock(total)}</div></div><div class="u-progress"><div id="u3bar"></div></div>${b.audio?audio(b.audio):''}${b.note?`<div class="u-info">${esc(b.note)}</div>`:''}${run.code==='3.3'&&run.block===0?render33Pairs(b.questions,run.answers):b.questions.map(q=>`<div class="u-question"><strong>${q.n}. ${esc(q.text)}</strong><div class="u-options">${q.options.map(([a,label])=>`<label class="u-choice"><input type="radio" name="q${q.n}" value="${esc(a)}" ${run.answers[q.n]===a?'checked':''}><b>${esc(a)}.</b> ${esc(label)}</label>`).join('')}</div></div>`).join('')}<button class="u-primary" id="u3next">${run.block===t.blocks.length-1?'Submit answers now':'Next block'}</button><p class="u-feedback" id="u3testMsg">Unanswered questions get no points.</p></section>`);
  root.querySelector('#u3next').onclick=()=>nextBlock();
  const tick=()=>{if(state.run!==run)return;let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=root.querySelector('#u3clock');if(!el)return;el.textContent=clock(left);el.classList.toggle('warn',left<=10);root.querySelector('#u3bar').style.width=(left/total*100)+'%';if(left<=10&&!warned){warned=true;tone();}if(left===0){clearInterval(run.timer);nextBlock();}};
  clearInterval(run.timer);run.timer=setInterval(tick,200);tick();}
