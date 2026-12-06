@@ -427,7 +427,7 @@ const CONTENT={
         },
         {
           "type": "choice",
-          "title": "3 · Listening 05 — Choose the words",
+          "title": "3 · Listening 06 — Choose the words",
           "items": [
             {
               "prompt": "Jack visited a museum in…",
@@ -490,11 +490,11 @@ const CONTENT={
               ]
             }
           ],
-          "hint": "Listen to Track 05, choose your answers, then press Check answers."
+          "hint": "Listen to Track 06, choose your answers, then press Check answers."
         },
         {
           "type": "choice",
-          "title": "4 · Listening 05 — Choose the numbers",
+          "title": "4 · Listening 06 — Choose the numbers",
           "items": [
             {
               "prompt": "There are ___ big museums in Liverpool.",
@@ -581,7 +581,7 @@ const CONTENT={
               ]
             }
           ],
-          "hint": "Listen to Track 05, choose your answers, then press Check answers."
+          "hint": "Listen to Track 06, choose your answers, then press Check answers."
         },
         {
           "type": "write",
@@ -3943,7 +3943,7 @@ function renderExercise(ex,i,topicId){const eid='wbe'+i;let body='';if(ex.hint)b
  if(ex.type==='write'){body+=ex.items.map((it,j)=>`<div class="u-question"><label for="${eid}q${j}">${j+1}. ${esc(it.prompt)}</label><textarea id="${eid}q${j}" aria-label="Your answer ${j+1}"></textarea></div>`).join('');}
  else body+=ex.items.map((it,j)=>`<div class="u-question"><label for="${eid}q${j}">${j+1}. ${esc(it.prompt)}</label>${ex.type==='fill'?`<input type="text" autocomplete="off" id="${eid}q${j}" placeholder="Type your answer">`:ex.type==='match'?`<select id="${eid}q${j}"><option value="">Choose a letter</option>${Object.keys(ex.options).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')}</select>`:`<div class="u-options">${it.options.map((o,k)=>`<label class="u-choice"><input type="radio" name="${eid}q${j}" value="${String.fromCharCode(65+k)}"><strong>${String.fromCharCode(65+k)}.</strong> ${esc(o)}</label>`).join('')}</div>`}<p class="u-feedback" id="${eid}f${j}" aria-live="polite"></p></div>`).join('');
  const actions=ex.type==='write'?`<button type="button" class="u-primary" data-show="${eid}">Show sample answer</button><button type="button" data-clear="${eid}">Try again</button>`:`<button type="button" class="u-primary" data-check="${eid}">Check answers</button><button type="button" data-clear="${eid}">Try again</button>`;
- const track=(topicId==='3.4'&&(i===2||i===3))?'05':(topicId==='review'&&i===3)?'06':null;
+ const track=(topicId==='3.4'&&(i===2||i===3))?'06':(topicId==='review'&&i===3)?'06':null;
  return `<section class="u-panel" data-ex="${eid}"><h2>${esc(ex.title)}</h2>${track?audio(track):''}${body}<div class="u-actions">${actions}</div><div id="${eid}result" class="u-info" hidden></div>${rating(eid)}</section>`;}
 function workbook(code){const w=workbooks[code];wrap(title(code==='review'?'Progress Review':'Workbook '+code,w.title+' · '+(code==='review'?'Pages ':'Page ')+w.page)+nav()+visual(code)+w.exercises.map((ex,i)=>renderExercise(ex,i,code)).join('')+`<p class="u-foot">Your work is practice, not a WB Test. The teacher controls scored tests separately.</p>`);
  root.onclick=e=>{const el=e.target.closest('[data-check],[data-clear],[data-show]');if(!el)return;const id=el.dataset.check||el.dataset.clear||el.dataset.show;const section=root.querySelector(`[data-ex="${id}"]`);if(!section)return;const idx=Number(id.slice(3)),ex=w.exercises[idx],message=section.querySelector('#'+id+'result');
