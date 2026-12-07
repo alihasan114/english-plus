@@ -1,0 +1,26 @@
+{
+  "id": "https://l7-test.online/",
+  "name": "L7 TEST — English Learning",
+  "short_name": "L7 TEST",
+  "description": "English workbooks and teacher-controlled tests for L7 TEST students.",
+  "lang": "en",
+  "start_url": "https://l7-test.online/",
+  "scope": "https://l7-test.online/",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#2156ac",
+  "icons": [
+    {
+      "src": "https://alihasan114.github.io/english-plus/l7-pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://alihasan114.github.io/english-plus/l7-pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
