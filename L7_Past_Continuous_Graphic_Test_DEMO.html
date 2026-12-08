@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#eef5ff">
+  <title>L7 TEST • Graphic Text Demo</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142747;background:#eef5ff;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 5% 2%,#dcecff,transparent 35%),radial-gradient(circle at 95% 0%,#dff9f3,transparent 33%),#eef5ff}
+    .shell{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.03em;font-size:25px}.logo{width:48px;height:48px;border-radius:15px;background:#1f61e8;color:white;display:grid;place-items:center;box-shadow:0 10px 24px #205edc30;font-size:21px}
+    .tag{font-weight:750;color:#285d9f;background:white;border:1px solid #d6e5ff;border-radius:999px;padding:9px 14px;font-size:13px}
+    .hero{margin:0 0 18px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.13em;color:#3569b2;text-transform:uppercase}.hero h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.045em;line-height:1.04;margin:7px 0}.hero p{color:#5d718d;margin:0;font-size:15px;line-height:1.55}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+    .card{background:white;border:1px solid #dce8f6;border-radius:26px;box-shadow:0 20px 55px #1a4b9130;overflow:hidden}
+    .topline{padding:21px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .step{color:#30619f;font-size:13px;font-weight:850}.pill{border-radius:999px;background:#edf5ff;color:#2464cb;font-size:12px;font-weight:850;padding:7px 11px}
+    .progress{height:7px;background:#e8f0fc;margin:0 24px 20px;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#1d63e9,#2ac39b);transition:width .25s}
+    .canvas-wrap{padding:0 20px}.test-canvas{display:block;width:100%;height:auto;touch-action:manipulation;border:1px solid #d9e7fa;border-radius:18px;background:#f8fbff;cursor:pointer;outline-offset:3px}
+    .test-canvas:focus-visible{outline:3px solid #2f70f5}
+    .helper{font-size:12px;color:#72829b;padding:12px 24px 0;text-align:center}
+    .controls{display:flex;justify-content:space-between;gap:12px;padding:20px 24px 24px}
+    button{font:inherit;border:0;cursor:pointer;border-radius:13px;padding:13px 18px;font-weight:850;transition:transform .1s,opacity .2s}button:active{transform:scale(.97)}button:disabled{opacity:.42;cursor:not-allowed}
+    .secondary{background:#edf3fb;color:#24527f}.primary{background:#1e63e9;color:white;min-width:140px;box-shadow:0 8px 18px #2665da35}
+    .side{padding:21px}.side h2{margin:0 0 12px;font-size:17px}.detail{display:flex;justify-content:space-between;color:#61748c;font-size:13px;padding:12px 0;border-bottom:1px solid #e8eef8}.detail b{color:#153b78}.notice{font-size:13px;color:#526781;line-height:1.6;background:#f1f7ff;border:1px solid #dcecff;padding:14px;border-radius:16px;margin-top:16px}.notice strong{color:#1d509a}.footnote{font-size:12px;color:#7789a1;line-height:1.55;margin-top:16px}
+    .result{display:none;text-align:center;padding:35px 22px 40px}.result h2{font-size:32px;margin:12px 0 8px}.result .score{font-weight:900;font-size:62px;color:#1c61e4}.result p{color:#61748c}.result button{margin-top:12px}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.side{order:2}.topline{padding:16px 16px 12px}.progress{margin:0 16px 16px}.canvas-wrap{padding:0 12px}.controls{padding:16px}.helper{padding:10px 14px 0}.tag{font-size:11px;padding:8px 10px}.brand{font-size:21px}.logo{width:42px;height:42px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><div class="brand"><div class="logo">L7</div><span>L7 TEST</span></div><div class="tag">GRAPHIC TEXT • DEMO</div></header>
+    <div class="hero"><div class="eyebrow">ENGLISH GRAMMAR • LEVEL A2</div><h1>Past Continuous</h1><p>A sample test using canvas-rendered questions instead of ordinary webpage text.</p></div>
+    <div class="layout">
+      <main class="card">
+        <section id="quiz">
+          <div class="topline"><span class="step" id="counter">QUESTION 1 OF 6</span><span class="pill" id="answered">0 answered</span></div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <div class="canvas-wrap"><canvas id="board" class="test-canvas" tabindex="0" role="img" aria-label="English grammar question with four selectable choices. Tap a choice, or use keys 1 to 4." width="900" height="570"></canvas></div>
+          <div class="helper">Tap a coloured answer card • or press 1, 2, 3, 4</div>
+          <div class="controls"><button id="back" class="secondary">← Previous</button><button id="next" class="primary">Next →</button></div>
+        </section>
+        <section id="result" class="result" aria-live="polite"><div style="font-size:46px">🏆</div><h2>Test complete!</h2><div class="score" id="score">0/6</div><p id="message"></p><button class="primary" id="restart">Try again ↻</button></section>
+      </main>
+      <aside class="card side"><h2>About this demo</h2><div class="detail"><span>Topic</span><b>Past Continuous</b></div><div class="detail"><span>Questions</span><b>6</b></div><div class="detail"><span>Answer type</span><b>A / B / C / D</b></div><div class="detail"><span>Rendering</span><b>Canvas</b></div><div class="notice"><strong>Try translating this page.</strong> The title and this note are standard HTML and may translate. The question and answer text is painted into a canvas and is normally not changed by webpage translation.</div><div class="footnote">This is a technical example with newly written questions, not a copy of the live WB Test. Screenshots, OCR, Google Lens and other tools can still translate the image. No student data is collected or sent.</div></aside>
+    </div>
+  </div>
+  <script>
+  (()=>{
+    'use strict';
+    const questions=[
+      {q:'At 8 o’clock yesterday, I ___ my homework.',options:['was doing','were doing','did','am doing'],answer:0},
+      {q:'They ___ football when it started to rain.',options:['was playing','are playing','were playing','play'],answer:2},
+      {q:'She ___ when the teacher entered the room.',options:['wasn’t listening','weren’t listening','doesn’t listen','isn’t listen'],answer:0},
+      {q:'___ you watching TV at nine last night?',options:['Was','Did','Are','Were'],answer:3},
+      {q:'While Tom was reading, his friends ___ outside.',options:['was waiting','were waiting','waits','are wait'],answer:1},
+      {q:'Which sentence is correct?',options:['We was walking home.','He were sleeping.','I was making dinner.','They was laughing.'],answer:2}
+    ];
+    const el=id=>document.getElementById(id);
+    const canvas=el('board'),ctx=canvas.getContext('2d');
+    let index=0, selections=Array(questions.length).fill(null), hitRects=[];
+    function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();}}
+    function wrap(text,maxWidth,font){ctx.font=font;const words=text.split(' '),rows=[];let row='';for(const word of words){let next=row?row+' '+word:word;if(ctx.measureText(next).width>maxWidth&&row){rows.push(row);row=word;}else row=next;}if(row)rows.push(row);return rows;}
+    function render(){
+      const W=900,H=570;ctx.clearRect(0,0,W,H);hitRects=[];
+      rounded(0,0,W,H,18,'#f8fbff');
+      rounded(33,28,185,39,19,'#e1efff');ctx.font='800 16px system-ui, sans-serif';ctx.fillStyle='#2462ad';ctx.fillText('CHOOSE ONE ANSWER',49,53);
+      ctx.fillStyle='#10294c';const title=wrap(questions[index].q,820,'800 35px system-ui, sans-serif');ctx.font='800 35px system-ui, sans-serif';title.forEach((line,i)=>ctx.fillText(line,39,117+46*i));
+      const top=title.length>1?205:170;const h=78,gap=13;
+      questions[index].options.forEach((option,i)=>{
+        const y=top+i*(h+gap),chosen=selections[index]===i;
+        rounded(32,y,836,h,16,chosen?'#e1eeff':'#ffffff',chosen?'#286de7':'#dce7f5');
+        rounded(51,y+15,48,48,13,chosen?'#2468e9':'#eaf1fc');
+        ctx.font='900 23px system-ui, sans-serif';ctx.fillStyle=chosen?'#fff':'#2862b2';ctx.textAlign='center';ctx.fillText('ABCD'[i],75,y+47);ctx.textAlign='start';
+        let size=25;let lines=wrap(option,730,`700 ${size}px system-ui, sans-serif`);if(lines.length>1){size=22;lines=wrap(option,730,`700 ${size}px system-ui, sans-serif`);}
+        ctx.fillStyle='#203957';ctx.font=`700 ${size}px system-ui, sans-serif`;lines.forEach((line,k)=>ctx.fillText(line,118,y+40+(k-(lines.length-1)/2)*27));
+        hitRects.push({x:32,y,w:836,h,i});
+      });
+    }
+    function sync(){el('counter').textContent=`QUESTION ${index+1} OF ${questions.length}`;const total=selections.filter(x=>x!==null).length;el('answered').textContent=`${total} answered`;el('bar').style.width=`${total/questions.length*100}%`;el('back').disabled=index===0;el('next').textContent=index===questions.length-1?'Finish ✓':'Next →';render();}
+    function choose(i){selections[index]=i;sync();}
+    canvas.addEventListener('pointerup',e=>{const box=canvas.getBoundingClientRect();const x=(e.clientX-box.left)*canvas.width/box.width,y=(e.clientY-box.top)*canvas.height/box.height;const hit=hitRects.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);if(hit)choose(hit.i);});
+    document.addEventListener('keydown',e=>{if(el('result').style.display==='block')return;if(['1','2','3','4'].includes(e.key))choose(Number(e.key)-1);if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&index>0){index--;sync();}});
+    function next(){if(selections[index]===null){el('board').focus();return;}if(index<questions.length-1){index++;sync();return;}const total=selections.reduce((n,val,i)=>n+(val===questions[i].answer?1:0),0);el('quiz').style.display='none';el('result').style.display='block';el('score').textContent=`${total}/${questions.length}`;el('message').textContent=`You answered ${total} out of ${questions.length} questions correctly.`;}
+    el('next').addEventListener('click',next);el('back').addEventListener('click',()=>{if(index>0){index--;sync();}});el('restart').addEventListener('click',()=>{index=0;selections.fill(null);el('result').style.display='none';el('quiz').style.display='block';sync();});
+    sync();
+  })();
+  </script>
+</body>
+</html>
