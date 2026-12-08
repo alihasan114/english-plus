@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7 TEST — HTML vs Canvas Translation Test</title>
+<style>
+:root{color-scheme:light;--ink:#152b51;--blue:#276be7;--light:#eff6ff;--line:#cbd9ee}
+*{box-sizing:border-box}body{margin:0;font:500 18px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#e9f2ff,#f3fffb);color:var(--ink)}
+main{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,46px);margin:8px 0 12px;line-height:1.13}p{margin:10px 0 15px}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.11em;color:#396aab}.lead{max-width:780px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}.panel{background:#fff;border:1px solid #d5e0f0;border-radius:20px;box-shadow:0 12px 30px #25406a14;padding:20px;min-width:0}.tag{display:inline-block;background:#e8f0ff;color:#1855b4;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:850;letter-spacing:.05em}.panel h2{font-size:23px;margin:13px 0}.question{font-size:clamp(19px,2.4vw,25px);font-weight:760;line-height:1.35;margin:16px 0 24px}.answers{display:grid;gap:11px}.answer{border:1px solid var(--line);border-radius:11px;background:#f8fbff;padding:11px 13px;font-weight:650}.letter{display:inline-block;color:var(--blue);background:#e8f0ff;border-radius:7px;min-width:32px;text-align:center;margin-right:8px;padding:1px 5px}canvas{display:block;width:100%;height:auto;border-radius:12px;background:#f8fbff}.note{border-left:4px solid var(--blue);background:#fff;border-radius:0 12px 12px 0;padding:16px 19px;margin-top:24px}.foot{font-size:14px;color:#516581}.status{font-size:13px;color:#345b89;margin:9px 0 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:none;border-radius:10px;background:#276be7;color:#fff;padding:11px 16px;font-weight:750;font-size:15px;cursor:pointer}button.secondary{color:#1f56a9;background:#dceaff}@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:16px}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">L7 TEST · TRANSLATION EXPERIMENT</div>
+<h1>Can Chrome translate this question?</h1>
+<p class="lead">We are comparing a normal webpage question with an identical question drawn as a picture. Translate the entire page into Russian and compare the two cards.</p>
+<div class="grid">
+<section class="panel" aria-labelledby="html-heading">
+<span class="tag">CARD 1 · NORMAL HTML</span>
+<h2 id="html-heading">Normal webpage text</h2>
+<div class="question">At 8 o’clock yesterday, I ___ my homework.</div>
+<div class="answers">
+<div class="answer"><span class="letter">A</span>was doing</div>
+<div class="answer"><span class="letter">B</span>were doing</div>
+<div class="answer"><span class="letter">C</span>did</div>
+<div class="answer"><span class="letter">D</span>am doing</div>
+</div>
+<p class="status">This card is ordinary HTML. Chrome can access the words.</p>
+</section>
+<section class="panel" aria-labelledby="canvas-heading">
+<span class="tag">CARD 2 · CANVAS GRAPHIC</span>
+<h2 id="canvas-heading">Question drawn on canvas</h2>
+<canvas id="questionCanvas" width="900" height="590" role="img" aria-label="Graphic version of the same English grammar question and four answer options"></canvas>
+<p class="status">The English words inside the light-blue box are painted pixels, not HTML text.</p>
+</section>
+</div>
+<div class="note">
+<strong>How to test:</strong> In Google Chrome, right-click an empty area of the page and choose “Translate to Russian”. Card 1 should change to Russian if translation succeeds. Card 2 should normally remain in English. If neither card changes, this test is inconclusive; Chrome did not translate the page.
+</div>
+<div class="toolbar"><button type="button" onclick="window.location.reload()">Reload page</button><button type="button" class="secondary" onclick="document.getElementById('questionCanvas').scrollIntoView({behavior:'smooth'})">Show graphic question</button></div>
+<p class="foot">This is a demo, not a WB Test. No login, answer submission or journal data. Screenshots, OCR and image translation can still read graphic text.</p>
+</main>
+<script>
+(function(){
+const canvas=document.getElementById('questionCanvas'),ctx=canvas.getContext('2d');
+const W=900,H=590;
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function fitText(text,x,y,maxW,size=34,weight=760){ctx.font=`${weight} ${size}px system-ui,-apple-system,"Segoe UI",sans-serif`;while(ctx.measureText(text).width>maxW && size>22){size-=1;ctx.font=`${weight} ${size}px system-ui,-apple-system,"Segoe UI",sans-serif`}ctx.fillText(text,x,y)}
+function draw(){const ratio=Math.min(window.devicePixelRatio||1,3);canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);rounded(0,0,W,H,20,'#f8fbff','#ccdcef');rounded(25,24,300,49,22,'#e1edff');ctx.fillStyle='#175cbb';ctx.font='800 23px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillText('CHOOSE ONE ANSWER',44,56);ctx.fillStyle='#152b51';fitText('At 8 o’clock yesterday,',35,135,830,39);fitText('I ___ my homework.',35,185,830,39);const choices=['was doing','were doing','did','am doing'];choices.forEach((v,i)=>{const y=222+i*88;rounded(27,y,845,75,13,'#fff','#d2def0');rounded(42,y+13,49,49,10,'#e7f0ff');ctx.fillStyle='#1c5fb9';ctx.font='800 29px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillText('ABCD'[i],55,y+47);ctx.fillStyle='#152b51';ctx.font='700 30px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillText(v,111,y+49)});}
+draw();window.addEventListener('resize',draw);
+})();
+</script>
+</body>
+</html>
