@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>L7 TEST · Workbook 3.3 · Exercise 1</title>
+<style>
+:root{color-scheme:light;--ink:#193352;--accent:#2f61cc;--line:#d6e2f5;--bg:#f4f7fc;--green:#117b58;--red:#a42e41}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:780px;margin:0 auto;padding:16px 13px 110px}
+.top{background:linear-gradient(115deg,#183d78,#3969cf);padding:17px 19px;border-radius:17px;color:#fff;margin-bottom:12px}
+.top h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:0}.top p{margin:6px 0 0;color:#e5eeff;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;margin:11px 0;padding:13px 14px;box-shadow:0 3px 11px #1f4d810b}
+.qcanvas{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ans{display:flex;align-items:center;gap:12px;margin-top:8px}.ans input{font-size:18px;border:2px solid #b4c9e6;border-radius:11px;min-height:50px;width:100%;padding:11px 12px;color:#142d4d;background:white}
+.ans input:focus{outline:2px solid #6ea2ff;outline-offset:1px}.result{font-size:14px;font-weight:700;min-height:20px;margin-top:7px}.ok{color:var(--green)}.bad{color:var(--red)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffffffa;border-top:1px solid #d5e0ef;padding:11px max(13px,env(safe-area-inset-right)) calc(11px + env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));z-index:5;box-shadow:0 -4px 14px #20426912}
+.bottom-inner{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px}
+button{border:0;border-radius:12px;font-weight:800;font-size:16px;min-height:49px;cursor:pointer;padding:9px 16px}#check{background:var(--accent);color:white;flex:1}#clear{background:#e8eef8;color:#24436c}.summary{font-size:14px;min-height:22px;margin-top:5px;text-align:center}
+.control{font-size:13px;line-height:1.5;color:#687b98;margin:9px 3px 4px} @media(min-width:650px){main{padding-top:26px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><h1>Workbook 3.3</h1><p>Exercise 1 · was / were</p></header>
+<p class="control" id="translation-control">This is a normal HTML sentence used to check the browser's page translation.</p>
+<div id="questions"></div>
+<div id="summary" class="summary" aria-live="polite"></div>
+</main>
+<div class="bottom"><div class="bottom-inner"><button id="clear" type="button">Try again</button><button id="check" type="button">Check answers</button></div></div>
+<script>
+'use strict';
+// Original Workbook 3.3 Exercise 1 prompts, from l7-unit3.js.
+const rows=[
+['You / We / They ___ very brave.','were'],
+['I / He / She / It ___ scared.','wasn’t'],
+['You / We / They ___ scared.','weren’t'],
+['___ the king cruel?','Was'],
+['___ they rich?','Were'],
+['Who ___ interested in the museum?','was'],
+['Where ___ you last night?','were'],
+['Yes, I / he / she / it ___.','was'],
+['Yes, you / we / they ___.','were'],
+['No, I / he / she / it ___.','wasn’t'],
+['No, you / we / they ___.','weren’t']
+];
+const host=document.getElementById('questions');
+rows.forEach((r,i)=>{
+ const card=document.createElement('section');card.className='card';
+ const c=document.createElement('canvas');c.className='qcanvas';c.setAttribute('role','img');c.setAttribute('aria-label',(i+1)+'. '+r[0]);
+ const area=document.createElement('div');area.className='ans';
+ const input=document.createElement('input');input.type='text';input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;input.setAttribute('aria-label','Answer '+(i+1));
+ const feedback=document.createElement('div');feedback.className='result';feedback.setAttribute('aria-live','polite');
+ area.append(input);card.append(c,area,feedback);host.append(card);r.push(c,input,feedback);
+});
+function wrapText(ctx,text,maxWidth){const words=text.split(' '),lines=[];let line='';for(const w of words){const next=line?line+' '+w:w;if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=w;}else line=next;}if(line)lines.push(line);return lines;}
+function redraw(){rows.forEach((r,i)=>{
+ const cv=r[2],cssWidth=Math.max(200,cv.getBoundingClientRect().width),dpr=Math.min(window.devicePixelRatio||1,3);
+ const fontSize=cssWidth<350?20:cssWidth<530?23:27;const pad=3;
+ const scratch=document.createElement('canvas').getContext('2d');scratch.font=`700 ${fontSize}px system-ui,Arial,sans-serif`;
+ const lines=wrapText(scratch,r[0],cssWidth-pad*2);const lineHeight=Math.round(fontSize*1.43),cssHeight=17+lines.length*lineHeight;
+ cv.width=Math.round(cssWidth*dpr);cv.height=Math.round(cssHeight*dpr);cv.style.height=cssHeight+'px';
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle='#153352';ctx.font=`700 ${fontSize}px system-ui,Arial,sans-serif`;ctx.textBaseline='top';
+ lines.forEach((line,j)=>ctx.fillText(line,pad,12+j*lineHeight));
+ });}
+const normalize=v=>v.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ');
+document.getElementById('check').onclick=()=>{
+ let correct=0;rows.forEach(r=>{let good=normalize(r[3].value)===normalize(r[1]);if(good)correct++;r[4].textContent=good?'✓ Correct':'Try again';r[4].className='result '+(good?'ok':'bad');});
+ document.getElementById('summary').textContent=correct+' / '+rows.length+' correct';
+};
+document.getElementById('clear').onclick=()=>{rows.forEach(r=>{r[3].value='';r[4].textContent='';});document.getElementById('summary').textContent='';};
+let resizeRaf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(redraw);});
+redraw();
+</script>
+</body></html>
